@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udemock | Learn Anything</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <h1 class="logo" onclick="App.navigate('view-dashboard')">Udemock.</h1>
+                <span class="nav-item hide-mobile">Categories</span>
+            </div>
+            <div class="nav-search hide-mobile">
+                <input type="text" placeholder="Search for anything...">
+            </div>
+            <div class="nav-right">
+                <span class="nav-item hide-mobile">Teach on Udemock</span>
+                <div class="profile-circle">JS</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+
+        <section id="view-dashboard" class="view active">
+            <div class="hero-banner ai-hero-banner">
+                <div class="hero-content">
+                    <h2>AI Interview Preparation</h2>
+                    <p>Master your interview skills with our AI-powered interviewer. Get real-time feedback and improve your performance.</p>
+                    <button class="btn-primary btn-large" onclick="window.open('https://ai-interviewer-6ff0.onrender.com/', '_blank')">Launch AI Interviewer</button>
+                </div>
+            </div>
+            <div class="container">
+                <h3 class="section-title">Explore Courses</h3>
+                <div id="course-grid" class="grid"></div>
+            </div>
+        </section>
+
+        <section id="view-course" class="view hidden">
+            <div class="course-header">
+                <div class="container header-flex">
+                    <button class="btn-text" onclick="App.navigate('view-dashboard')">← Back to Courses</button>
+                    <div class="progress-wrapper">
+                        <span class="progress-label">Course Progress: <strong id="progress-percent">0%</strong></span>
+                        <div class="progress-bar-bg"><div id="progress-bar-fill" class="progress-bar-fill"></div></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="player-container">
+                <div class="video-section">
+                    <div class="iframe-container">
+                        <iframe id="video-player" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h2 id="current-module-title" class="module-title-large">Loading...</h2>
+                        <button id="mark-complete-btn" class="btn-primary">Mark as Completed</button>
+                    </div>
+                </div>
+                <aside class="curriculum-sidebar">
+                    <div class="sidebar-header">
+                        <h4>Course Content</h4>
+                    </div>
+                    <div id="module-list" class="module-list"></div>
+                </aside>
+            </div>
+        </section>
+
+        <div id="view-certificate" class="modal hidden">
+            <div class="modal-content">
+                <div class="cert-document">
+                    <div class="cert-inner-border">
+                        <h2 class="cert-header">Certificate of Completion</h2>
+                        <p class="cert-text">This certifies that</p>
+                        <h3 class="cert-name">Hackathon Reviewer</h3>
+                        <p class="cert-text">has successfully completed the program:</p>
+                        <h4 id="cert-course-name" class="cert-course">Course Name</h4>
+                        <p class="cert-date" id="cert-date"></p>
+                        <div class="cert-footer">
+                            <div class="signature">
+                                <span class="sig-line"></span>
+                                <span>Platform President</span>
+                            </div>
+                            <div class="signature">
+                                <h1 class="logo-small">Udemock.</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-secondary mt-4" onclick="App.closeCertificate()">Return to Dashboard</button>
+            </div>
+        </div>
+
+
+
+<div id="quiz-modal" class="modal hidden">
+    <div class="modal-content text-left" style="max-width: 500px; padding: 2.5rem; border-radius: 8px;">
+        <h3 id="quiz-title" style="margin-bottom: 0.5rem; color: var(--brand-primary);">Knowledge Check</h3>
+        <h2 id="quiz-question-text" style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem;">Loading question...</h2>
+        
+        <div id="quiz-options-container" style="display: flex; flex-direction: column; gap: 10px;">
+            </div>
+        
+        <div id="quiz-feedback" style="margin-top: 1rem; font-weight: 600; font-size: 0.95rem; min-height: 24px;"></div>
+        <button id="quiz-submit-btn" class="btn-primary mt-4" style="width: 100%;">Verify Answer</button>
+    </div>
+</div>
+
+<script src="data.js"></script>
+<script src="quiz.js"></script> <script src="app.js"></script>
+
+
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-flex">
+            <h1 class="logo-small">Udemock.</h1>
+            <p>© 2026 Udemock, Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+<script src="data.js"></script>
+    <script src="quiz.js"></script>
+    <script src="app.js"></script>
+</body>
+</body>
+</html>
